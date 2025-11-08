@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản - ShoesStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">ShoesStore</a>
+                </div>
+
+                <a href="index.html" class="inline-flex items-center px-3 py-1 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i>
+                    Trang chủ
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Tài khoản của tôi</h1>
+            <p class="text-gray-600">Quản lý thông tin cá nhân và đơn hàng</p>
+        </div>
+
+        <div id="profile-message" class="hidden mb-6 px-4 py-3 rounded-md">
+            <!-- Messages will be inserted here -->
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white rounded-lg border shadow-sm">
+            <div class="border-b border-gray-200">
+                <nav class="flex space-x-8 px-6" aria-label="Tabs">
+                    <button onclick="showTab('profile')" id="tab-profile" class="py-4 px-1 border-b-2 border-blue-500 font-medium text-sm text-blue-600">
+                        <i data-lucide="user" class="h-4 w-4 mr-2 inline"></i>
+                        Thông tin cá nhân
+                    </button>
+                    <button onclick="showTab('orders')" id="tab-orders" class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        <i data-lucide="shopping-bag" class="h-4 w-4 mr-2 inline"></i>
+                        Lịch sử đơn hàng
+                    </button>
+                    <button onclick="showTab('settings')" id="tab-settings" class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        <i data-lucide="settings" class="h-4 w-4 mr-2 inline"></i>
+                        Cài đặt
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="content-profile" class="p-6">
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold mb-2">Thông tin cá nhân</h2>
+                    <p class="text-gray-600">Cập nhật thông tin tài khoản của bạn</p>
+                </div>
+
+                <form id="profile-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label for="profile-name" class="block text-sm font-medium text-gray-700">Họ và tên</label>
+                            <input id="profile-name" name="name" type="text" disabled
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="profile-email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input id="profile-email" name="email" type="email" disabled
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="profile-phone" class="block text-sm font-medium text-gray-700">Số điện thoại</label>
+                            <input id="profile-phone" name="phone" type="tel" disabled
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="profile-address" class="block text-sm font-medium text-gray-700">Địa chỉ</label>
+                            <input id="profile-address" name="address" type="text" disabled
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-2 pt-4">
+                        <button type="button" id="cancel-edit" class="hidden px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                            Hủy
+                        </button>
+                        <button type="button" id="edit-profile" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            Chỉnh sửa
+                        </button>
+                        <button type="submit" id="save-profile" class="hidden px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                            Lưu thay đổi
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="content-orders" class="p-6 hidden">
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold mb-2">Lịch sử đơn hàng</h2>
+                    <p class="text-gray-600">Xem tất cả đơn hàng đã đặt</p>
+                </div>
+
+                <div id="orders-list" class="space-y-4">
+                    <!-- Orders will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="content-settings" class="p-6 hidden">
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold mb-2">Cài đặt tài khoản</h2>
+                    <p class="text-gray-600">Quản lý cài đặt và bảo mật tài khoản</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 border rounded-lg">
+                        <div>
+                            <h3 class="font-medium">Thông báo email</h3>
+                            <p class="text-sm text-gray-600">Nhận thông báo về đơn hàng và khuyến mãi</p>
+                        </div>
+                        <input type="checkbox" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 border rounded-lg">
+                        <div>
+                            <h3 class="font-medium">Thông báo SMS</h3>
+                            <p class="text-sm text-gray-600">Nhận SMS về trạng thái đơn hàng</p>
+                        </div>
+                        <input type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    </div>
+
+                    <div class="pt-4 border-t">
+                        <button onclick="logout()" class="w-full bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700">
+                            <i data-lucide="log-out" class="h-4 w-4 mr-2 inline"></i>
+                            Đăng xuất
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+        lucide.createIcons();
+        initializeProfilePage();
+    </script>
+</body>
+</html>

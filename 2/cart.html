@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - ShoesStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">ShoesStore</a>
+                </div>
+
+                <a href="products.html" class="inline-flex items-center px-3 py-1 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                    <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i>
+                    Tiếp tục mua sắm
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Giỏ hàng của bạn</h1>
+            <p class="text-gray-600" id="cart-summary">Giỏ hàng trống</p>
+        </div>
+
+        <!-- Empty Cart -->
+        <div id="empty-cart" class="text-center py-16">
+            <i data-lucide="shopping-bag" class="h-24 w-24 text-gray-300 mx-auto mb-4"></i>
+            <h2 class="text-2xl font-semibold text-gray-900 mb-2">Giỏ hàng trống</h2>
+            <p class="text-gray-600 mb-8">Hãy thêm một số sản phẩm vào giỏ hàng của bạn</p>
+            <a href="products.html" class="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                Bắt đầu mua sắm
+            </a>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-content" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Cart Items -->
+            <div class="lg:col-span-2 space-y-4" id="cart-items">
+                <!-- Cart items will be populated by JavaScript -->
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg border sticky top-8">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-4">Tóm tắt đơn hàng</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span>Tạm tính (<span id="total-items">0</span> sản phẩm)</span>
+                                <span id="subtotal">0đ</span>
+                            </div>
+
+                            <div class="flex justify-between">
+                                <span>Phí vận chuyển</span>
+                                <span class="text-green-600">Miễn phí</span>
+                            </div>
+
+                            <div class="border-t pt-4">
+                                <div class="flex justify-between text-lg font-semibold">
+                                    <span>Tổng cộng</span>
+                                    <span class="text-red-600" id="total-price">0đ</span>
+                                </div>
+                            </div>
+
+                            <button class="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 font-medium">
+                                Tiến hành thanh toán
+                            </button>
+
+                            <div class="text-center text-sm text-gray-500">
+                                <p>Miễn phí vận chuyển cho đơn hàng trên 500.000đ</p>
+                                <p>Bảo hành 12 tháng cho tất cả sản phẩm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Actions -->
+        <div id="cart-actions" class="hidden flex justify-between items-center pt-4">
+            <button id="clear-cart" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                Xóa tất cả
+            </button>
+            <a href="products.html" class="inline-flex items-center px-4 py-2 text-gray-700 hover:text-gray-900">
+                <i data-lucide="arrow-left" class="h-4 w-4 mr-2"></i>
+                Tiếp tục mua sắm
+            </a>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        lucide.createIcons();
+        initializeCartPage();
+    </script>
+</body>
+</html>

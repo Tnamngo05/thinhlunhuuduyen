@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShoesStore - Cửa hàng giày dép uy tín</title>
+    <meta name="description" content="Cửa hàng giày dép chất lượng cao với hơn 15 năm kinh nghiệm. Sản phẩm chính hãng, giá cả hợp lý.">
+    <meta name="keywords" content="giày dép, giày thể thao, giày chạy bộ, Nike, Adidas, Converse, Vans">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-2xl font-bold text-black">ShoesStore</a>
+                    
+                    <!-- Search Bar -->
+                    <div class="hidden md:flex relative">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4"></i>
+                        <input type="text" placeholder="Tìm kiếm sản phẩm..." class="pl-10 w-80 bg-gray-50 border-0 focus:bg-white rounded-md px-3 py-2">
+                    </div>
+                </div>
+
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="text-gray-900 hover:text-black font-medium">Trang chủ</a>
+                    <a href="about.html" class="text-gray-900 hover:text-black font-medium">Giới thiệu</a>
+                    <a href="contact.html" class="text-gray-900 hover:text-black font-medium">Liên hệ</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Wishlist -->
+                    <button class="relative p-2 hover:bg-gray-100 rounded-full">
+                        <i data-lucide="heart" class="h-5 w-5 text-gray-700"></i>
+                        <span class="absolute -top-1 -right-1 h-4 w-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center" id="wishlist-count" style="display: none;">0</span>
+                    </button>
+
+                    <a href="cart.html" class="relative p-2 hover:bg-gray-100 rounded-full">
+                        <i data-lucide="shopping-cart" class="h-5 w-5 text-gray-700"></i>
+                        <span class="absolute -top-1 -right-1 h-4 w-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center" id="cart-count" style="display: none;">0</span>
+                    </a>
+
+                    <div id="auth-buttons" class="flex space-x-2">
+                        <a href="login.html" class="px-3 py-1 text-sm font-medium text-gray-700 hover:text-black">Đăng nhập</a>
+                        <a href="register.html" class="px-3 py-1 text-sm font-medium bg-black text-white hover:bg-gray-800 rounded-md">Đăng ký</a>
+                    </div>
+
+                    <div id="user-menu" class="hidden">
+                        <a href="profile.html" class="px-3 py-1 text-sm font-medium border border-gray-300 rounded-md hover:bg-gray-50" id="user-name"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-black text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="Hero Background" class="w-full h-full object-cover opacity-60">
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    IMPOSSIBLE<br>IS NOTHING
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                    Khám phá bộ sưu tập giày thể thao mới nhất với công nghệ tiên tiến
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="products.html" class="inline-flex items-center justify-center px-8 py-4 text-lg font-bold bg-white text-black hover:bg-gray-100 rounded-md">
+                        MUA NGAY
+                    </a>
+                    <button class="inline-flex items-center justify-center px-8 py-4 text-lg font-bold border border-white text-white hover:bg-white hover:text-black rounded-md bg-transparent">
+                        KHÁM PHÁ THÊM
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="truck" class="h-8 w-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Miễn phí vận chuyển</h3>
+                    <p class="text-gray-600">Giao hàng miễn phí cho đơn hàng trên 500.000đ</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="award" class="h-8 w-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Chất lượng đảm bảo</h3>
+                    <p class="text-gray-600">Sản phẩm chính hãng, bảo hành 12 tháng</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="trending-up" class="h-8 w-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Xu hướng mới nhất</h3>
+                    <p class="text-gray-600">Cập nhật liên tục các mẫu giày thời trang</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Sản phẩm nổi bật</h2>
+                <p class="text-gray-600">Những đôi giày được yêu thích nhất</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featured-products">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="products.html" class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 rounded-md text-base font-medium text-gray-700 bg-white hover:bg-gray-50">
+                    Xem tất cả sản phẩm
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-blue-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">Đăng ký nhận tin tức</h2>
+            <p class="text-blue-100 mb-8">Nhận thông tin về sản phẩm mới và ưu đãi đặc biệt</p>
+            <div class="max-w-md mx-auto flex gap-4">
+                <input type="email" placeholder="Nhập email của bạn" class="flex-1 px-4 py-2 rounded-lg text-gray-900">
+                <button class="px-6 py-2 bg-white text-blue-600 hover:bg-gray-100 rounded-lg font-medium">Đăng ký</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">ShoesStore</h3>
+                    <p class="text-gray-400">Cửa hàng giày dép uy tín với hơn 10 năm kinh nghiệm</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white">Trang chủ</a></li>
+                        <li><a href="products.html" class="hover:text-white">Sản phẩm</a></li>
+                        <li><a href="about.html" class="hover:text-white">Giới thiệu</a></li>
+                        <li><a href="contact.html" class="hover:text-white">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Danh mục</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Giày thể thao</a></li>
+                        <li><a href="#" class="hover:text-white">Giày công sở</a></li>
+                        <li><a href="#" class="hover:text-white">Dép sandal</a></li>
+                        <li><a href="#" class="hover:text-white">Giày cao gót</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Liên hệ</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📍 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li>📞 0123 456 789</li>
+                        <li>✉️ info@shoesstore.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ShoesStore. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize Lucide icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+        
+        // Load featured products on homepage
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                if (typeof loadFeaturedProducts === 'function') {
+                    loadFeaturedProducts();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
